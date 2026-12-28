@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./python_api
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DB_HOST: host.docker.internal   # XAMPP MySQL on your computer
+      DB_USER: isla_api
+      DB_PASSWORD: isla_pass
+      DB_NAME: isla_paluto
+      API_KEY: isla-dev-key
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped

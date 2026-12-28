@@ -1,0 +1,45 @@
+<?php
+require_once "../auth/check_login.php";
+requireRole("chef");
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $order_id = (int)($_POST["order_id"] ?? 0);
+    $order_status = $_POST["order_status"] ?? "";
+
+    // Allowed order statuses
+    $allowed_statuses = [
+        "Confirmed",
+        "Preparing",
+        "Ready",
+        "Completed",
+        "Cancelled"
+    ];
+
+    if ($order_id <= 0 ||
+        !in_array($order_status, $allowed_statuses, true)) {
+        exit("Invalid order information.");
+    }
+
+    // Make sure the order belongs to this chef
+    $stmt = $conn->prepare(
+        "UPDATE orders
+         SET order_status = ?
+         WHERE id = ? AND chef_id = ?"
+    );
+
+    $stmt->execute([
+        $order_status,
+        $order_id,
+        $_SESSION["user_id"]
+    ]);
+
+    if ($stmt->rowCount() > 0) {
+        header("Location: orders.php?message=updated");
+        exit();
+    } else {
+        header("Location: orders.php?message=not_updated");
+        exit();
+    }
+}
+?>
