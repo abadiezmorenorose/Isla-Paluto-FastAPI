@@ -1,5 +1,7 @@
 # Isla Paluto
 
+(first of all sir we would like to say sorry because we can't submit a video cause it will show the file is high and i've done my best to make it short but still same we're very sorry we know that its our fault)
+
 ## Run
 1. XAMPP: start Apache and MySQL. Keep your existing `isla_paluto` database (or import `database/isla_paluto.sql` if you have none).
 2. In phpMyAdmin, open the SQL tab and run `python_api/create_db_user.sql`.
