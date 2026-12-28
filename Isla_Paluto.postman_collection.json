@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "Isla Paluto API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "api_key",
+      "value": "isla-dev-key"
+    },
+    {
+      "key": "customer_id",
+      "value": "8"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dishes",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/products",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maglutuay",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/chefs",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/chef-menu?chef_id=5",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/product-reviews?product_id=2",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unauthorized order: no key",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/orders",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"customer_id\": \"{{customer_id}}\",\n \"delivery_address\": \"Sample address\",\n \"contact_number\": \"09000000000\",\n \"area\": \"Del Carmen\",\n \"product_ids\": [\n  2\n ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 401',()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unauthorized order: wrong key",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/orders",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "wrong"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"customer_id\": \"{{customer_id}}\",\n \"delivery_address\": \"Sample address\",\n \"contact_number\": \"09000000000\",\n \"area\": \"Del Carmen\",\n \"product_ids\": [\n  2\n ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 401',()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authorized order (cart must have dish 2)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/orders",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"customer_id\": \"{{customer_id}}\",\n \"delivery_address\": \"Sample address\",\n \"contact_number\": \"09000000000\",\n \"area\": \"Del Carmen\",\n \"product_ids\": [\n  2\n ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/chef-menu?chef_id=abc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 422',()=>pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
